@@ -64,6 +64,8 @@ export declare class OpenCodeTUI {
     private cachedFiles;
     private lastFileScanTime;
     private isStarted;
+    private readonly keyDataHandler;
+    private readonly resizeHandler;
     constructor(opts: OpenCodeTuiOptions);
     start(): void;
     stop(): void;

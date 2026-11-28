@@ -1,6 +1,6 @@
 {
   "name": "takyk-coder",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Agentic coding & general-purpose CLI/TUI harness around TakykAI (https://takykai.com.tm/api/v1/)",
   "license": "MIT",
   "type": "module",

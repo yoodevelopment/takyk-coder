@@ -98,6 +98,12 @@ export class OpenCodeTUI {
   private cachedFiles: string[] = [];
   private lastFileScanTime = 0;
   private isStarted = false;
+  private readonly keyDataHandler = (data: Buffer | string): void => {
+    void this.onKeyData(data);
+  };
+  private readonly resizeHandler = (): void => {
+    this.render();
+  };
 
   constructor(opts: OpenCodeTuiOptions) {
     this.workspaceRoot = opts.workspaceRoot;
@@ -142,10 +148,8 @@ export class OpenCodeTUI {
     process.stdin.resume();
     process.stdin.setEncoding("utf-8");
 
-    process.stdin.on("data", this.onKeyData.bind(this));
-    process.stdout.on("resize", () => {
-      this.render();
-    });
+    process.stdin.on("data", this.keyDataHandler);
+    process.stdout.on("resize", this.resizeHandler);
 
     this.render();
   }
@@ -164,6 +168,8 @@ export class OpenCodeTUI {
         // ignore
       }
     }
+    process.stdin.removeListener("data", this.keyDataHandler);
+    process.stdout.removeListener("resize", this.resizeHandler);
     process.stdin.pause();
     this.screen.leave();
   }

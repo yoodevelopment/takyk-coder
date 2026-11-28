@@ -331,6 +331,19 @@ export async function startInteractiveRepl(engine: AgentEngine): Promise<void> {
           break;
         }
 
+        case "plan": {
+          if (!argStr) {
+            tui.addMessage({ role: "system", content: "Использование: /plan <описание задачи>" });
+            break;
+          }
+          engine.store.setPermissionMode("plan");
+          tui.addMessage({
+            role: "system",
+            content: `Режим Plan включён для задачи: ${argStr}. Отправьте запрос ещё раз, чтобы получить пошаговый план.`,
+          });
+          break;
+        }
+
         case "model": {
           if (args[0]) {
             engine.store.setSelectedModel(args[0]);
@@ -453,6 +466,149 @@ export async function startInteractiveRepl(engine: AgentEngine): Promise<void> {
           tui.addMessage({
             role: "system",
             content: "✔ Токен успешно сохранён в ~/.takyk/config.json!",
+          });
+          break;
+        }
+
+        case "login": {
+          tui.stop();
+          let loggedIn = false;
+          try {
+            loggedIn = await runInteractiveLogin(engine);
+          } finally {
+            tui.start();
+          }
+          tui.addMessage({
+            role: "system",
+            content: loggedIn ? "✔ Авторизация завершена." : "Авторизация не завершена.",
+          });
+          break;
+        }
+
+        case "logout": {
+          await engine.client.logout();
+          engine.setActiveChatId(null, false);
+          tui.addMessage({ role: "system", content: "✔ Сессия очищена. Вы вышли из TakykAI." });
+          break;
+        }
+
+        case "usage": {
+          if (!engine.store.isLoggedIn()) {
+            tui.addMessage({ role: "system", content: "Сначала выполните /login или /token <access_token>." });
+            break;
+          }
+          try {
+            const [user, usage] = await Promise.all([
+              engine.client.fetchMe(),
+              engine.client.fetchUsage(),
+            ]);
+            tui.addMessage({
+              role: "system",
+              title: "Профиль и лимиты",
+              content: [
+                `Пользователь: ${user.username || user.phone || user.id || "—"}`,
+                JSON.stringify(usage, null, 2),
+              ].join("\n"),
+            });
+          } catch (err: any) {
+            tui.addMessage({ role: "system", content: `Не удалось загрузить лимиты: ${err?.message || String(err)}` });
+          }
+          break;
+        }
+
+        case "skills": {
+          const action = (args[0] || "list").toLowerCase();
+          if (action === "toggle") {
+            const skillName = args[1];
+            if (!skillName) {
+              tui.addMessage({ role: "system", content: "Использование: /skills toggle <name>" });
+              break;
+            }
+            const active = new Set(engine.store.get().activeSkills);
+            if (active.has(skillName)) active.delete(skillName);
+            else active.add(skillName);
+            engine.store.update({ activeSkills: [...active] });
+            tui.addMessage({ role: "system", content: `Скилл ${skillName}: ${active.has(skillName) ? "включён" : "выключен"}.` });
+            break;
+          }
+          const activeSkills = new Set(engine.store.get().activeSkills);
+          const skillList = engine.skills.listAllSkills()
+            .map((skill) => `  ${activeSkills.has(skill.name) ? "●" : "○"} ${skill.name} — ${skill.description}`)
+            .join("\n");
+          tui.addMessage({ role: "system", title: "Скиллы", content: skillList || "Скиллы не найдены." });
+          break;
+        }
+
+        case "mcp": {
+          const servers = engine.mcp.getConnectedServerNames();
+          const tools = engine.mcp.getTools();
+          tui.addMessage({
+            role: "system",
+            title: "MCP",
+            content: [
+              servers.length > 0 ? `Серверы: ${servers.join(", ")}` : "Подключённых серверов нет.",
+              tools.length > 0 ? `Инструменты: ${tools.map((tool) => tool.name).join(", ")}` : "Инструментов нет.",
+            ].join("\n"),
+          });
+          break;
+        }
+
+        case "memory": {
+          const action = (args[0] || "list").toLowerCase();
+          if (action === "add") {
+            const content = args.slice(1).join(" ").trim();
+            if (!content) {
+              tui.addMessage({ role: "system", content: "Использование: /memory add <текст>" });
+              break;
+            }
+            const local = engine.store.addLocalMemory(content);
+            let sync = "";
+            if (engine.store.isLoggedIn()) {
+              try {
+                const remote = await engine.client.addMemory(content.slice(0, 300), engine.store.get().harnessProjectId);
+                sync = ` Серверная память: ${remote.id}.`;
+              } catch {
+                sync = " Серверная синхронизация пропущена.";
+              }
+            }
+            tui.addMessage({ role: "system", content: `✔ Память сохранена: ${local.id}.${sync}` });
+            break;
+          }
+          if (action === "delete") {
+            const id = args[1];
+            if (!id) {
+              tui.addMessage({ role: "system", content: "Использование: /memory delete <id>" });
+              break;
+            }
+            const removed = engine.store.deleteLocalMemory(id);
+            if (engine.store.isLoggedIn()) {
+              try {
+                await engine.client.deleteMemory(id, engine.store.get().harnessProjectId);
+              } catch {
+                // Local deletion still succeeds when server memory is unavailable.
+              }
+            }
+            tui.addMessage({ role: "system", content: removed ? `✔ Память ${id} удалена.` : `Память ${id} не найдена локально.` });
+            break;
+          }
+          const local = engine.store.getLocalMemories();
+          let remote: Array<{ id: string; content: string }> = [];
+          if (engine.store.isLoggedIn()) {
+            try {
+              remote = await engine.client.fetchMemories(engine.store.get().harnessProjectId);
+            } catch {
+              // Show local memories when the server is unavailable.
+            }
+          }
+          tui.addMessage({
+            role: "system",
+            title: "Память",
+            content: [
+              "Локальная:",
+              ...(local.length > 0 ? local.map((item) => `  [${item.id}] ${item.content}`) : ["  (пусто)"]),
+              "Серверная:",
+              ...(remote.length > 0 ? remote.map((item) => `  [${item.id}] ${item.content}`) : ["  (пусто)"]),
+            ].join("\n"),
           });
           break;
         }
