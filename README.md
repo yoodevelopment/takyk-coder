@@ -2,6 +2,20 @@
 
 Полноценный автономный агентский TUI/CLI-харнесс для кодинга, исследований и автоматизации поверх **`https://takykai.com.tm/api/v1/`** в стиле **OpenCode** (Anomaly/SST), с интерактивным Docked Composer, палитрой команд, горячими клавишами и нулевыми внешними зависимостями.
 
+<p align="center">
+  <img src="assets/logo.svg" alt="Takyk Coder" width="460">
+</p>
+
+## Предпросмотр
+
+<p align="center">
+  <img src="assets/screenshot-help.svg" alt="Takyk Coder CLI help preview" width="900">
+</p>
+
+<p align="center">
+  <img src="assets/screenshot-selftest.svg" alt="Takyk Coder self-test preview" width="900">
+</p>
+
 ## Требования
 
 - Node.js 18 или новее.

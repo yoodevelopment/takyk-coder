@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc">
+  <title id="title">Takyk Coder self-test preview</title>
+  <desc id="desc">Terminal preview showing the passing Takyk Coder self-test suite.</desc>
+  <rect width="1440" height="900" rx="26" fill="#0b1020"/>
+  <rect x="0" y="0" width="1440" height="54" rx="26" fill="#151d31"/>
+  <circle cx="30" cy="27" r="8" fill="#fb7185"/><circle cx="56" cy="27" r="8" fill="#fbbf24"/><circle cx="82" cy="27" r="8" fill="#34d399"/>
+  <text x="116" y="34" fill="#94a3b8" font-family="ui-monospace,Consolas,monospace" font-size="18">npm run selftest</text>
+  <text x="58" y="116" fill="#67e8f9" font-family="ui-monospace,Consolas,monospace" font-size="24">✦ TAKYK CODER — End-to-End Self-Test Suite</text>
+  <text x="58" y="178" fill="#6ee7b7" font-family="ui-monospace,Consolas,monospace" font-size="20">✔ POST /api/v1/auth/send-code</text>
+  <text x="58" y="222" fill="#6ee7b7" font-family="ui-monospace,Consolas,monospace" font-size="20">✔ Automatic 401 token refresh</text>
+  <text x="58" y="266" fill="#6ee7b7" font-family="ui-monospace,Consolas,monospace" font-size="20">✔ TakykAI model resolution</text>
+  <text x="58" y="310" fill="#6ee7b7" font-family="ui-monospace,Consolas,monospace" font-size="20">✔ ReAct loop and tool execution</text>
+  <text x="58" y="354" fill="#6ee7b7" font-family="ui-monospace,Consolas,monospace" font-size="20">✔ Multi-step SSE stream handling</text>
+  <text x="58" y="398" fill="#6ee7b7" font-family="ui-monospace,Consolas,monospace" font-size="20">✔ Subagent chat session</text>
+  <text x="58" y="442" fill="#6ee7b7" font-family="ui-monospace,Consolas,monospace" font-size="20">✔ Undo and local OpenAI-compatible proxy</text>
+  <text x="58" y="486" fill="#6ee7b7" font-family="ui-monospace,Consolas,monospace" font-size="20">✔ File mentions and TUI composer</text>
+  <rect x="58" y="554" width="1324" height="1" fill="#25304a"/>
+  <text x="58" y="626" fill="#f8fafc" font-family="ui-monospace,Consolas,monospace" font-size="26" font-weight="700">✔ ВСЕ ТЕСТЫ ПРОЙДЕНЫ УСПЕШНО!</text>
+  <text x="58" y="674" fill="#94a3b8" font-family="ui-monospace,Consolas,monospace" font-size="18">Takyk Coder v1.0.1</text>
+  <text x="58" y="796" fill="#64748b" font-family="ui-monospace,Consolas,monospace" font-size="18">Offline end-to-end verification</text>
+</svg>

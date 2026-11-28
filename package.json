@@ -8,7 +8,8 @@
     "dist",
     "README.md",
     "LICENSE",
-    "takyk.cmd"
+    "takyk.cmd",
+    "assets"
   ],
   "bin": {
     "takyk": "dist/cli.js",

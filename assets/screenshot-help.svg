@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc">
+  <title id="title">Takyk Coder command line preview</title>
+  <desc id="desc">Terminal preview showing the Takyk Coder help screen.</desc>
+  <rect width="1440" height="900" rx="26" fill="#0b1020"/>
+  <rect x="0" y="0" width="1440" height="54" rx="26" fill="#151d31"/>
+  <circle cx="30" cy="27" r="8" fill="#fb7185"/><circle cx="56" cy="27" r="8" fill="#fbbf24"/><circle cx="82" cy="27" r="8" fill="#34d399"/>
+  <text x="116" y="34" fill="#94a3b8" font-family="ui-monospace,Consolas,monospace" font-size="18">takyk — command preview</text>
+  <text x="58" y="112" fill="#a78bfa" font-family="ui-monospace,Consolas,monospace" font-size="24">✦ TAKYK CODER</text>
+  <text x="355" y="112" fill="#64748b" font-family="ui-monospace,Consolas,monospace" font-size="20">v1.0.1 — Autonomous Agent</text>
+  <text x="58" y="164" fill="#64748b" font-family="ui-monospace,Consolas,monospace" font-size="18">API:</text>
+  <text x="122" y="164" fill="#22d3ee" font-family="ui-monospace,Consolas,monospace" font-size="18">https://takykai.com.tm/api/v1/</text>
+  <text x="58" y="224" fill="#f8fafc" font-family="ui-monospace,Consolas,monospace" font-size="24" font-weight="700">Использование:</text>
+  <text x="78" y="274" fill="#22d3ee" font-family="ui-monospace,Consolas,monospace" font-size="19">takyk</text><text x="300" y="274" fill="#cbd5e1" font-family="ui-monospace,Consolas,monospace" font-size="19">Запустить интерактивный TUI</text>
+  <text x="78" y="312" fill="#22d3ee" font-family="ui-monospace,Consolas,monospace" font-size="19">takyk login</text><text x="300" y="312" fill="#cbd5e1" font-family="ui-monospace,Consolas,monospace" font-size="19">Войти по номеру или токену</text>
+  <text x="78" y="350" fill="#22d3ee" font-family="ui-monospace,Consolas,monospace" font-size="19">takyk run</text><text x="300" y="350" fill="#cbd5e1" font-family="ui-monospace,Consolas,monospace" font-size="19">Выполнить задачу в headless-режиме</text>
+  <text x="78" y="388" fill="#22d3ee" font-family="ui-monospace,Consolas,monospace" font-size="19">takyk serve</text><text x="300" y="388" fill="#cbd5e1" font-family="ui-monospace,Consolas,monospace" font-size="19">Запустить OpenAI-совместимый прокси</text>
+  <text x="78" y="426" fill="#22d3ee" font-family="ui-monospace,Consolas,monospace" font-size="19">takyk selftest</text><text x="300" y="426" fill="#cbd5e1" font-family="ui-monospace,Consolas,monospace" font-size="19">Проверить все подсистемы локальным mock API</text>
+  <text x="58" y="500" fill="#f8fafc" font-family="ui-monospace,Consolas,monospace" font-size="24" font-weight="700">Флаги:</text>
+  <text x="78" y="550" fill="#22d3ee" font-family="ui-monospace,Consolas,monospace" font-size="19">--mode &lt;default|plan|auto&gt;</text><text x="500" y="550" fill="#cbd5e1" font-family="ui-monospace,Consolas,monospace" font-size="19">Режим разрешений</text>
+  <text x="78" y="588" fill="#22d3ee" font-family="ui-monospace,Consolas,monospace" font-size="19">--model &lt;Qamar2|Qamar2-Lite&gt;</text><text x="500" y="588" fill="#cbd5e1" font-family="ui-monospace,Consolas,monospace" font-size="19">Выбрать модель</text>
+  <text x="78" y="626" fill="#22d3ee" font-family="ui-monospace,Consolas,monospace" font-size="19">--cwd &lt;path&gt;</text><text x="500" y="626" fill="#cbd5e1" font-family="ui-monospace,Consolas,monospace" font-size="19">Рабочая директория проекта</text>
+  <rect x="58" y="708" width="1324" height="1" fill="#25304a"/>
+  <text x="58" y="760" fill="#64748b" font-family="ui-monospace,Consolas,monospace" font-size="18">Tab режим   @ файл   / меню   ! shell   ^X leader</text>
+  <text x="58" y="824" fill="#67e8f9" font-family="ui-monospace,Consolas,monospace" font-size="18">Готов к работе.</text>
+</svg>
