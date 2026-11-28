@@ -11,8 +11,8 @@
     "takyk.cmd"
   ],
   "bin": {
-    "takyk": "./dist/cli.js",
-    "takyk-coder": "./dist/cli.js"
+    "takyk": "dist/cli.js",
+    "takyk-coder": "dist/cli.js"
   },
   "scripts": {
     "build": "tsc",
