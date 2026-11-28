@@ -1,0 +1,22 @@
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Local Takyk state may contain access and refresh tokens.
+.takyk/
+
+# Local credentials and environment overrides.
+.env
+.env.*
+!.env.example
+
+# Test and coverage output.
+coverage/
+*.log
+
+# Operating-system/editor files.
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

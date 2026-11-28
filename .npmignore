@@ -1,0 +1,10 @@
+.git/
+.github/
+.takyk/
+node_modules/
+src/
+AGENTS.md
+CHANGELOG.md
+CONTRIBUTING.md
+SECURITY.md
+tsconfig.json
