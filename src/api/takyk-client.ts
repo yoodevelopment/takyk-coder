@@ -118,7 +118,7 @@ export class TakykClient {
         const text = await res.text();
         if (res.status === 504 || text.includes("504 Gateway Time-out")) {
           message =
-            "504 Gateway Time-out от takykai.com.tm/api/v1/. Проверьте, что вы подключены через TMCell / туркменский интернет без зарубежного VPN.";
+            "504 Gateway Time-out от takykai.com.tm/api/v1/. Сервер не ответил вовремя, попробуйте ещё раз.";
         } else if (res.status === 403) {
           message = "HTTP 403 Forbidden: Доступ запрещён защитой сервера TakykAI.";
         } else if (text.trim()) {
@@ -217,7 +217,7 @@ export class TakykClient {
     } catch (err: any) {
       if (err?.name === "AbortError" && !options.signal?.aborted) {
         throw new TakykApiError(
-          `Таймаут запроса к ${url}. Убедитесь, что отключён зарубежный VPN и используется сеть TMCell / Туркменистан.`,
+          `Таймаут запроса к ${url}. Сервер не ответил вовремя, попробуйте ещё раз.`,
           504,
           "timeout"
         );
