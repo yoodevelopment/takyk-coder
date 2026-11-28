@@ -78,7 +78,7 @@ export function startMockTakykServer(port = 0) {
             if (method === "GET" && pathname === "/api/v1/auth/me") {
                 return sendJson(200, {
                     id: "usr_takyk_test",
-                    phone: "+99365000000",
+                    phone: "+99300000000",
                     username: "takyk_coder",
                     avatar_gradient: "from-blue-500 to-purple-600",
                 });

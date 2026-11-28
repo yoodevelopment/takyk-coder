@@ -46,7 +46,7 @@ export async function runSelfTest(): Promise<void> {
     const store = new ConfigStore(tempDir);
     store.update({
       baseUrl,
-      defaultPhone: "+99365000000",
+      defaultPhone: "+99300000000",
       permissionMode: "auto",
     });
 
@@ -55,20 +55,20 @@ export async function runSelfTest(): Promise<void> {
     await engine.initialize();
 
     // 1. Test SMS Auth flow (/api/v1/auth/send-code -> /api/v1/auth/verify-code)
-    const sendRes = await client.sendCode("+99365000000");
+    const sendRes = await client.sendCode("+99300000000");
     assert(
       sendRes?.status === "ok",
-      "POST /api/v1/auth/send-code (+99365000000)",
+      "POST /api/v1/auth/send-code (+99300000000)",
     );
 
-    const { tokens, user } = await client.verifyCode("+99365000000", "123456");
+    const { tokens, user } = await client.verifyCode("+99300000000", "123456");
     assert(
       Boolean(tokens.access_token),
       "POST /api/v1/auth/verify-code -> access_token & refresh_token saved",
     );
     assert(
-      user?.phone === "+99365000000",
-      "GET /api/v1/auth/me -> user profile verified (+99365000000)",
+      user?.phone === "+99300000000",
+      "GET /api/v1/auth/me -> user profile verified (+99300000000)",
     );
 
     // 2. Test automatic 401 refresh interceptor (/api/v1/auth/refresh)
@@ -78,7 +78,7 @@ export async function runSelfTest(): Promise<void> {
     });
     const refreshedMe = await client.fetchMe();
     assert(
-      refreshedMe.phone === "+99365000000" &&
+      refreshedMe.phone === "+99300000000" &&
         store.get().tokens?.access_token === "mock_access_token_refreshed_v1",
       "Automatic 401 token refresh via POST /api/v1/auth/refresh",
     );

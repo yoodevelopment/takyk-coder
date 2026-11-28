@@ -29,25 +29,25 @@ export async function runSelfTest() {
         const store = new ConfigStore(tempDir);
         store.update({
             baseUrl,
-            defaultPhone: "+99365000000",
+            defaultPhone: "+99300000000",
             permissionMode: "auto",
         });
         const client = new TakykClient(store);
         const engine = new AgentEngine(store, client);
         await engine.initialize();
         // 1. Test SMS Auth flow (/api/v1/auth/send-code -> /api/v1/auth/verify-code)
-        const sendRes = await client.sendCode("+99365000000");
-        assert(sendRes?.status === "ok", "POST /api/v1/auth/send-code (+99365000000)");
-        const { tokens, user } = await client.verifyCode("+99365000000", "123456");
+        const sendRes = await client.sendCode("+99300000000");
+        assert(sendRes?.status === "ok", "POST /api/v1/auth/send-code (+99300000000)");
+        const { tokens, user } = await client.verifyCode("+99300000000", "123456");
         assert(Boolean(tokens.access_token), "POST /api/v1/auth/verify-code -> access_token & refresh_token saved");
-        assert(user?.phone === "+99365000000", "GET /api/v1/auth/me -> user profile verified (+99365000000)");
+        assert(user?.phone === "+99300000000", "GET /api/v1/auth/me -> user profile verified (+99300000000)");
         // 2. Test automatic 401 refresh interceptor (/api/v1/auth/refresh)
         store.setTokens({
             access_token: "expired_token_forcing_401",
             refresh_token: tokens.refresh_token,
         });
         const refreshedMe = await client.fetchMe();
-        assert(refreshedMe.phone === "+99365000000" &&
+        assert(refreshedMe.phone === "+99300000000" &&
             store.get().tokens?.access_token === "mock_access_token_refreshed_v1", "Automatic 401 token refresh via POST /api/v1/auth/refresh");
         // 3. Test model discovery (/api/v1/ai/models)
         const chosenModel = await client.resolveAvailableModel("Takyk");
